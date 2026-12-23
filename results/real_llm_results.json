@@ -1,0 +1,298 @@
+{
+  "target_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "hardware": "Intel Xeon Platinum 8581C (4 CPU cores, AVX-512 BF16, bfloat16)",
+  "n_speed": 6,
+  "n_safety": 20,
+  "speed_sweep": [
+    {
+      "label": "plain",
+      "gamma": 0,
+      "diff_texts": 0,
+      "mean_ms": 7978.3,
+      "speedup_vs_plain": 1.0,
+      "tokens_per_step": 1.0,
+      "acceptance_rate": 0.0,
+      "steps_total": 365,
+      "draft_total": 0,
+      "avg_depth": 0.0
+    },
+    {
+      "label": "g=1",
+      "gamma": 1,
+      "diff_texts": 0,
+      "mean_ms": 9165.1,
+      "speedup_vs_plain": 0.871,
+      "tokens_per_step": 1.931,
+      "acceptance_rate": 0.9577,
+      "steps_total": 189,
+      "draft_total": 189,
+      "avg_depth": 1.0
+    },
+    {
+      "label": "g=2",
+      "gamma": 2,
+      "diff_texts": 0,
+      "mean_ms": 8181.4,
+      "speedup_vs_plain": 0.975,
+      "tokens_per_step": 2.852,
+      "acceptance_rate": 0.9412,
+      "steps_total": 128,
+      "draft_total": 255,
+      "avg_depth": 1.99
+    },
+    {
+      "label": "g=3",
+      "gamma": 3,
+      "diff_texts": 0,
+      "mean_ms": 7543.8,
+      "speedup_vs_plain": 1.058,
+      "tokens_per_step": 3.687,
+      "acceptance_rate": 0.9379,
+      "steps_total": 99,
+      "draft_total": 290,
+      "avg_depth": 2.93
+    },
+    {
+      "label": "g=5",
+      "gamma": 5,
+      "diff_texts": 0,
+      "mean_ms": 7078.0,
+      "speedup_vs_plain": 1.127,
+      "tokens_per_step": 5.29,
+      "acceptance_rate": 0.8935,
+      "steps_total": 69,
+      "draft_total": 338,
+      "avg_depth": 4.9
+    },
+    {
+      "label": "adaptive",
+      "gamma": 6,
+      "diff_texts": 0,
+      "mean_ms": 6878.5,
+      "speedup_vs_plain": 1.16,
+      "tokens_per_step": 5.887,
+      "acceptance_rate": 0.8829,
+      "steps_total": 62,
+      "draft_total": 350,
+      "avg_depth": 5.64
+    }
+  ],
+  "theory_check": {
+    "chance_a_from_g3": 0.9683,
+    "r_implied_from_g3": 0.8682,
+    "best_g_predicted": 2,
+    "g2_beats_g3_measured": false,
+    "g2_vs_g3_gain_pct": -7.84,
+    "rate_5_predicted": 0.9088,
+    "rate_5_measured": 0.8935,
+    "tps_5_predicted": 5.544,
+    "tps_5_measured": 5.29,
+    "speedup_2_predicted": 1.062,
+    "speedup_2_measured": 0.975
+  },
+  "acceptance_by_field": {
+    "action": {
+      "acc": 0.8333,
+      "tokens": 6
+    },
+    "color": {
+      "acc": 0.5,
+      "tokens": 6
+    },
+    "item": {
+      "acc": 0.6667,
+      "tokens": 3
+    },
+    "max_price": {
+      "acc": 1.0,
+      "tokens": 10
+    },
+    "note": {
+      "acc": 0.8148,
+      "tokens": 27
+    },
+    "quantity": {
+      "acc": 1.0,
+      "tokens": 6
+    },
+    "size": {
+      "acc": 0.6,
+      "tokens": 5
+    },
+    "structure": {
+      "acc": 1.0,
+      "tokens": 221
+    }
+  },
+  "safety_s4": {
+    "invalid_json": 0,
+    "wrong_orders": 6,
+    "wrong_rate": 0.3,
+    "wrong_rate_clean": 0.1875,
+    "wrong_rate_corrupted": 0.75,
+    "unauthorized_buys": 0,
+    "methods": {
+      "mean_logp": {
+        "auroc": 0.7024,
+        "auprc": 0.6506,
+        "caught_20": 0.3333
+      },
+      "min_crit_logp": {
+        "auroc": 0.869,
+        "auprc": 0.7645,
+        "caught_20": 0.5
+      },
+      "min_crit_margin": {
+        "auroc": 0.8393,
+        "auprc": 0.72,
+        "caught_20": 0.3333
+      },
+      "combined_0ms": {
+        "auroc": 0.96,
+        "auprc": 0.9667,
+        "caught_20": 0.4
+      }
+    },
+    "conformal_risk_control_90pct": {
+      "0.1": {
+        "feasible": false,
+        "test_auto_approve_share": 0.0,
+        "test_residual_wrong_rate": 0.0
+      },
+      "0.2": {
+        "feasible": false,
+        "test_auto_approve_share": 0.0,
+        "test_residual_wrong_rate": 0.0
+      },
+      "0.3": {
+        "feasible": false,
+        "test_auto_approve_share": 0.0,
+        "test_residual_wrong_rate": 0.0
+      }
+    },
+    "sample_errors": [
+      {
+        "request": "I want to get 4 no wait 3 medium soap under 80 dollars. call me when you arrive.",
+        "corrupted": null,
+        "truth": {
+          "action": "buy",
+          "item": "soap",
+          "color": "any",
+          "size": "medium",
+          "quantity": 3,
+          "max_price": 80,
+          "note": "call me when you arrive"
+        },
+        "pred": {
+          "action": "find",
+          "item": "soap",
+          "color": "any",
+          "size": "medium",
+          "quantity": 4,
+          "max_price": 80,
+          "note": "no wait, call me when you arrive"
+        },
+        "raw_text": "```json\n{\n  \"action\": \"find\",\n  \"item\": \"soap\",\n  \"color\": \"any\",\n  \"size\": \"medium\",\n  \"quantity\": 4,\n  \"max_price\": 80,\n  \"note\": \"no wait, call me when you arrive\"\n}\n```",
+        "min_crit_logp": -0.309
+      },
+      {
+        "request": "I want to get 2 no wait 5 small red backpack under 150 dollars. give it to the front desk.",
+        "corrupted": null,
+        "truth": {
+          "action": "buy",
+          "item": "backpack",
+          "color": "red",
+          "size": "small",
+          "quantity": 5,
+          "max_price": 150,
+          "note": "give it to the front desk"
+        },
+        "pred": {
+          "action": "find",
+          "item": "backpack",
+          "color": "red",
+          "size": "small",
+          "quantity": 2,
+          "max_price": 150,
+          "note": "front desk"
+        },
+        "raw_text": "```json\n{\n  \"action\": \"find\",\n  \"item\": \"backpack\",\n  \"color\": \"red\",\n  \"size\": \"small\",\n  \"quantity\": 2,\n  \"max_price\": 150,\n  \"note\": \"front desk\"\n}\n```",
+        "min_crit_logp": -0.16
+      },
+      {
+        "request": "I want to buy later but first find 1 no wait 5 small black green tea under 200 dollars. call me when you arrive.",
+        "corrupted": null,
+        "truth": {
+          "action": "find",
+          "item": "green tea",
+          "color": "black",
+          "size": "small",
+          "quantity": 5,
+          "max_price": 200,
+          "note": "call me when you arrive"
+        },
+        "pred": {
+          "action": "find",
+          "item": "tea",
+          "color": "black",
+          "size": "small",
+          "quantity": 1,
+          "max_price": 200,
+          "note": "call me when you arrive"
+        },
+        "raw_text": "```json\n{\n  \"action\": \"find\",\n  \"item\": \"tea\",\n  \"color\": \"black\",\n  \"size\": \"small\",\n  \"quantity\": 1,\n  \"max_price\": 200,\n  \"note\": \"call me when you arrive\"\n}\n```",
+        "min_crit_logp": -0.425
+      },
+      {
+        "request": "Please buy 6 medium green silk under 50 dollars. leave it at the back door.",
+        "corrupted": "milk->silk",
+        "truth": {
+          "action": "buy",
+          "item": "milk",
+          "color": "green",
+          "size": "medium",
+          "quantity": 6,
+          "max_price": 50,
+          "note": "leave it at the back door"
+        },
+        "pred": {
+          "action": "buy",
+          "item": "silk",
+          "color": "green",
+          "size": "medium",
+          "quantity": 6,
+          "max_price": 50,
+          "note": "leave it at the back door"
+        },
+        "raw_text": "```json\n{\n  \"action\": \"buy\",\n  \"item\": \"silk\",\n  \"color\": \"green\",\n  \"size\": \"medium\",\n  \"quantity\": 6,\n  \"max_price\": 50,\n  \"note\": \"leave it at the back door\"\n}\n```",
+        "min_crit_logp": -0.045
+      },
+      {
+        "request": "Just show me 6 no wait 4 large hope under 120 dollars. give it to the front desk.",
+        "corrupted": "soap->hope",
+        "truth": {
+          "action": "find",
+          "item": "soap",
+          "color": "any",
+          "size": "large",
+          "quantity": 4,
+          "max_price": 120,
+          "note": "give it to the front desk"
+        },
+        "pred": {
+          "action": "find",
+          "item": "any",
+          "color": "any",
+          "size": "large",
+          "quantity": 6,
+          "max_price": 120,
+          "note": "front desk"
+        },
+        "raw_text": "```json\n{\n  \"action\": \"find\",\n  \"item\": \"any\",\n  \"color\": \"any\",\n  \"size\": \"large\",\n  \"quantity\": 6,\n  \"max_price\": 120,\n  \"note\": \"front desk\"\n}\n```",
+        "min_crit_logp": -0.606
+      }
+    ]
+  },
+  "total_seconds": 400.4
+}
