@@ -1,0 +1,65 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing & tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.ipynb_checkpoints/
+
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets.*
+
+# Logs & temporary files
+*.log
+tmp/
+temp/
+scratch/
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Internal workflow & AI-assistant instruction files (kept local only)
+RULES.md
+TASKS_TO_COMPLETE.md
+PROGRESS.md
+CONTEXT.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursor/
+.cursorrules
+.gemini/
+.agent/
+.agents/
+.claude/
+.windsurfrules
